@@ -25,7 +25,7 @@ current hooks include:
 
 * isAllowed - Runs at the start of pages, should be used to do extra authentication
 * createdPage - Runs when the user creates a new page¨
-* Pages_Select - Runs befoer
+* Pages_Select - Runs before "pages.php" queries for the pages
 
 
 ## Setting up a addon
@@ -58,4 +58,36 @@ First set up the addon api
     $api = new api();
 
 now you can register an action
+
+    $api->add_action("hookName", function(){
+     //Your code here
+    });
+
+This will register the action with the api and when the page you want to it to run on calls there `do_action("hookName")` function, your code will run there
+
+<h4>Editing variables</h4>
+
+To allow your addon to edit variables in the page running the addon you need to define each using
+
+     global $variable;
+
+**Example**
+
+A.php
+
+     $api = new api();
+     $string = "Foo"
+     $api->do_action("changeFoo");
+     echo($string)
+
+B.php 
+
+    $api = new api();
+    $api->add_action("changeFoo", function(){
+        global string;
+        string = "Bar";
+    })
+
+If A.php was to be run here the output would be "Bar"
+
 
